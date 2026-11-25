@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Construction document record",
+  "type": "object",
+  "required": ["doc", "trade", "total", "lines", "inc", "exc", "terms", "flags"],
+  "properties": {
+    "doc": { "type": "string", "description": "Type of document: sub invoice, estimate, change order, bid" },
+    "trade": { "type": "string" },
+    "project": { "type": "string", "description": "Neutral job label, never an address or name" },
+    "total": { "type": ["number", "null"] },
+    "lines": { "type": "array", "items": { "type": "array", "prefixItems": [{ "type": "string" }, { "type": "string" }] } },
+    "inc": { "type": "array", "items": { "type": "string" }, "description": "What the price includes" },
+    "exc": { "type": "array", "items": { "type": "string" }, "description": "Exclusions, including gaps another trade must cover" },
+    "terms": { "type": "array", "items": { "type": "string" }, "description": "Deposits, due dates, expiry, warranty" },
+    "flags": { "type": "array", "items": { "type": "array", "prefixItems": [{ "enum": ["high", "low"] }, { "type": "string" }] },
+      "description": "What a GC should push back on or verify before signing" }
+  }
+}
