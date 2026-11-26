@@ -2,17 +2,341 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Construction document record",
   "type": "object",
-  "required": ["doc", "trade", "total", "lines", "inc", "exc", "terms", "flags"],
+  "required": [
+    "doc",
+    "trade",
+    "total",
+    "lines",
+    "inc",
+    "exc",
+    "terms",
+    "flags"
+  ],
   "properties": {
-    "doc": { "type": "string", "description": "Type of document: sub invoice, estimate, change order, bid" },
-    "trade": { "type": "string" },
-    "project": { "type": "string", "description": "Neutral job label, never an address or name" },
-    "total": { "type": ["number", "null"] },
-    "lines": { "type": "array", "items": { "type": "array", "prefixItems": [{ "type": "string" }, { "type": "string" }] } },
-    "inc": { "type": "array", "items": { "type": "string" }, "description": "What the price includes" },
-    "exc": { "type": "array", "items": { "type": "string" }, "description": "Exclusions, including gaps another trade must cover" },
-    "terms": { "type": "array", "items": { "type": "string" }, "description": "Deposits, due dates, expiry, warranty" },
-    "flags": { "type": "array", "items": { "type": "array", "prefixItems": [{ "enum": ["high", "low"] }, { "type": "string" }] },
-      "description": "What a GC should push back on or verify before signing" }
+    "doc": {
+      "type": "string",
+      "description": "Type of document: sub invoice, estimate, change order, bid"
+    },
+    "doc_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Invoice, quote or change order number"
+    },
+    "doc_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date on the document, YYYY-MM-DD"
+    },
+    "due_or_valid_until": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Due date or the date a quote stops being valid, YYYY-MM-DD"
+    },
+    "basis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The document it cites, such as an RFI or ASI"
+    },
+    "trade": {
+      "type": "string"
+    },
+    "vendor": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Company that sent the document. In private detail, a role such as 'HVAC subcontractor'"
+    },
+    "to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Company it is addressed to. In private detail, a role such as 'general contractor'"
+    },
+    "project": {
+      "type": "string",
+      "description": "Short job label. In private detail, neutral: no addresses, people's names, company or project names"
+    },
+    "total": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "subtotal": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Subtotal before tax"
+    },
+    "tax": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Sales tax amount"
+    },
+    "markup_pct": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Overhead and profit or markup percent"
+    },
+    "retainage_percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Retainage percent, 10 for 10%"
+    },
+    "retainage_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Retainage held back"
+    },
+    "previous_payments": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Amount already paid or certified before this document"
+    },
+    "amount_due": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Amount due on this document"
+    },
+    "original_contract": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Original contract or subcontract sum"
+    },
+    "prior_changes": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Net of earlier change orders"
+    },
+    "revised_contract": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Contract sum including this change"
+    },
+    "schedule_impact_days": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Schedule change in days, 0 if the document says none"
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "description"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Quantity"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unit_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Price per unit"
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Line amount"
+          },
+          "scheduled_value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Pay application: scheduled value"
+          },
+          "previous": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Pay application: billed in earlier periods"
+          },
+          "this_period": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Pay application: billed this period"
+          },
+          "stored_materials": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Pay application: stored materials"
+          },
+          "completed_to_date": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Pay application: total billed to date, stored materials included"
+          },
+          "percent_complete": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Pay application: percent complete, 45.5 for 45.5%"
+          },
+          "balance_to_finish": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Pay application: balance to finish"
+          },
+          "retainage": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Pay application: retainage on the line"
+          }
+        }
+      }
+    },
+    "inc": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What the price includes"
+    },
+    "exc": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Exclusions, including gaps another trade must cover"
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Deposits, due dates, expiry, warranty"
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "enum": [
+              "high",
+              "low"
+            ]
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "description": "Concrete problems with money, scope, time or terms that a GC should push back on. Empty for a clean document"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Checks that found no problem, such as math that adds up"
+    },
+    "vendor_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Detail full only"
+    },
+    "vendor_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Detail full only"
+    },
+    "contacts": {
+      "type": "array",
+      "description": "Detail full only",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "project_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Detail full only"
+    },
+    "contract_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contract date, YYYY-MM-DD. Detail full only"
+    }
   }
 }
